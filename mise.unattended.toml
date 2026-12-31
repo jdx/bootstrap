@@ -1,0 +1,8 @@
+# A Mac that has to come back by itself after a power cut, such as a CI runner:
+# no FileVault, automatic login, no screen lock. Anybody at the machine can use
+# it. Not for a Mac somebody works on.
+#
+# macOS asks for the account's password for both; the script never sees it.
+[bootstrap.hooks.post-defaults]
+description = "Automatic login and no screen lock (macOS asks for your password)"
+run = "/bin/bash '{{ config_root }}/scripts/unattended.sh'"

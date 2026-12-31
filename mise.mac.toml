@@ -1,0 +1,25 @@
+# Any Mac: its name, who may sign in over SSH, and Remote Login.
+
+[vars.hostname]
+required = "add --prompt-vars to be asked for it"
+prompt = "Name for this Mac (such as jdx-mac-m3)"
+
+[bootstrap.settings.host]
+hostname = "{{ vars.hostname }}"
+
+# Who may sign in: the key that the Secure Enclave of jdx's laptop holds. It is
+# added; keys that are there already stay. Not [bootstrap.ssh.authorized_keys],
+# which needs the account's name, and that differs between Macs.
+[dotfiles]
+"~/.ssh/authorized_keys/jdx-laptop" = { line = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBNwzi/F7KySAVcQfHhqZr6igxEFfxr8hM7noyqDUSaW1KGDfHO2XQXIqq/LWUstJEiIEP2b8h66tq4dAKK6+9gY= jdx@secretive" }
+
+# Keys only. In place before the hook below turns SSH on.
+[bootstrap.files."/etc/ssh/sshd_config.d/050-bootstrap.conf"]
+source = "./files/sshd-050-bootstrap.conf"
+owner = "root"
+group = "wheel"
+mode = "0644"
+
+[bootstrap.hooks.pre-defaults]
+description = "Turn on Remote Login"
+run = "/bin/bash '{{ config_root }}/scripts/remote-login.sh'"

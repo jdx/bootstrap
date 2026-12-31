@@ -1,0 +1,5 @@
+# First setup of a new machine: just enough for jdx's laptop to reach it over
+# SSH. Each role is a config environment (mise.<role>.toml), so running this
+# without `-E` changes nothing. See README.md.
+
+min_version = "2026.12.22"
