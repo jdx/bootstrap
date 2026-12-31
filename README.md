@@ -24,7 +24,7 @@ commit here, so the hash is what makes sure you run that code and no other.
 | Role | What it does |
 | --- | --- |
 | `mac` | Asks for the Mac's name, adds the laptop's SSH key, turns password login over SSH off and Remote Login on |
-| `mac,unattended` | Also turns on automatic login and turns the screen lock off, for a Mac that has to come back by itself after a power cut. **Anybody at the machine can then use it** |
+| `mac-ci` | `mac` and `unattended` together. Also turns on automatic login and turns the screen lock off, for a Mac that has to come back by itself after a power cut. **Anybody at the machine can then use it** |
 
 On a new Mac mise first offers to install Git, which it needs to fetch this repository.
 For `sudo` and automatic login, macOS asks for the account's password. No script here

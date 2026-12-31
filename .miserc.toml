@@ -1,0 +1,3 @@
+# Names for combinations of roles, for `-E`.
+[env_sets]
+mac-ci = ["mac", "unattended"]
